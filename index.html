@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All the Day with You</title>
+<meta name="claude:search" content="A soft cream photo-and-video album page behind a password screen. After the password, short videos, couple photos and monthly photo-booth strips sit in tidy grids with a live day counter at the top; tapping opens them large with a short note. It looks like a quiet printed photobook with a wavy line linking two initials and a heart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+/* VOICE occasion, hushed and tender
+   IDEA the printed photobook continued: same cream paper, thin tan rules, Y–heart–K line
+   PICTURE the Y–♡–K wave drawn wide across the top, then the photos themselves
+   COLOUR cream ground, warm ink, tan rule, soft brown dots; night is the same at dusk
+   TYPE Gowun Batang display + Noto Sans KR text
+   LAYOUT title and wave across the top, videos row, photo grid; phone stacks to 2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#1c1915);--ink:light-dark(#2a2521,#efe7da);--soft:light-dark(#6e6052,#b8ab99);--rule:light-dark(#d4ae82,#7a6348);--dot:light-dark(#c4a285,#a7876a);--tile:light-dark(#ece4d8,#2b2620);--veil:light-dark(rgba(251,248,242,.97),rgba(20,18,15,.97))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;font-weight:300;overflow-x:clip}
+.band{max-width:1100px;margin:0 auto;padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+header{text-align:center;padding-top:clamp(40px,7vw,80px)}
+h1{font:400 clamp(36px,7vw,60px)/1.1 'Gowun Batang',serif;letter-spacing:-.01em;margin:0}
+.sub{font-family:'Gowun Batang',serif;color:var(--soft);margin:10px 0 0;font-size:16px}
+.since{margin:26px auto 0}
+.since p{margin:0}
+.since-l{font-size:14px;color:var(--soft)}
+.since-d{font:400 clamp(40px,8vw,64px)/1.1 'Gowun Batang',serif;margin-top:6px!important;font-variant-numeric:tabular-nums}
+.since-t{font-size:16px;color:var(--soft);margin-top:6px!important;font-variant-numeric:tabular-nums}
+.wave{display:block;width:min(560px,100%);height:auto;margin:clamp(24px,4vw,40px) auto 8px}
+.intro{max-width:34em;margin:18px auto 0;font-size:15px;color:var(--soft)}
+h2{font:400 26px/1.2 'Gowun Batang',serif;margin:0 0 18px;display:flex;align-items:baseline;gap:12px}
+h2 small{font:400 14px 'Noto Sans KR',sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid.v{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;display:block;width:100%;padding:0;border:0;background:var(--tile);aspect-ratio:3/4;overflow:hidden;cursor:pointer;border-radius:2px}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tile:hover img{transform:scale(1.03)}
+.tile:focus-visible{outline:2px solid var(--rule);outline-offset:3px}
+.tile .n{position:absolute;left:8px;bottom:6px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.day{aspect-ratio:auto;background:none;border-radius:0}
+.day img{height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff}
+.stage.full{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:14px}
+.stage.full img{flex:0 1 auto;min-height:0;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;background:#fff}
+.stage.full .cap{flex:none;margin:0 auto}
+.day .dt{display:block;margin-top:6px;text-align:left;font:400 14px 'Gowun Batang',serif;color:var(--ink)}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(251,248,242,.88);display:grid;place-items:center}
+.play svg{width:18px;height:18px;margin-left:3px;fill:#2a2521}
+footer{text-align:center;color:var(--soft);font-size:14px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+footer p{margin:18px 0 0;font-family:'Gowun Batang',serif}
+.lb{position:fixed;inset:0;z-index:10;background:var(--veil);display:grid;grid-template-rows:auto 1fr auto;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lb .top{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:14px}
+.lb .stage{display:grid;place-items:center;min-height:0;padding:8px 0}
+.lb img,.lb video{max-width:100%;max-height:100%;object-fit:contain;display:block;background:#000;border-radius:2px}
+.lb img{background:none}
+.lb .cap{max-width:32em;margin:0 auto;text-align:center;font-family:'Gowun Batang',serif;font-size:18px;line-height:1.6;min-height:1.6em}
+.lb .nav{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.btn{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:400 15px 'Noto Sans KR',sans-serif;border-radius:22px;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--rule) 18%,transparent)}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.v{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid.v{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tile img{transition:none}}
+
+.lock{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px max(5vw,16px)}
+.lock form{display:grid;gap:14px;justify-items:center;width:min(340px,100%)}
+.lock h1{font-size:clamp(34px,8vw,52px)}
+.lock label{font-size:15px;color:var(--soft)}
+.lock input{width:100%;font:400 22px/1 'Noto Sans KR',sans-serif;letter-spacing:.3em;text-align:center;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--ink)}
+.lock input:focus{outline:2px solid var(--rule);outline-offset:2px}
+.lock .msg{min-height:1.4em;margin:0;font-size:14px;color:#b0453a}
+.lock .wave{margin:8px auto 0;width:min(320px,90%)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 28px}
+.tile img:not([src]){visibility:hidden}
+.spin{width:28px;height:28px;border:2px solid var(--rule);border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="lock" id="lock">
+  <form id="lf" autocomplete="off">
+    <h1>Merry Christmas</h1>
+    <svg class="wave" viewBox="0 0 560 150" aria-hidden="true">
+    <path d="M40 75 C110 -5 170 -5 280 75 C390 155 450 155 520 75" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="40" cy="75" r="15" fill="var(--dot)"/><text x="40" y="81" text-anchor="middle" fill="#fff" font-size="16" font-weight="500" font-family="Noto Sans KR,sans-serif">Y</text>
+    <circle cx="520" cy="75" r="15" fill="var(--dot)"/><text x="520" y="81" text-anchor="middle" fill="#fff" font-size="16" font-weight="500" font-family="Noto Sans KR,sans-serif">K</text>
+    <circle cx="280" cy="75" r="15" fill="var(--dot)"/><path d="M280 83 C270 76 268 70 272 66 C275 63 279 64 280 67 C281 64 285 63 288 66 C292 70 290 76 280 83Z" fill="#fff"/>
+  </svg>
+    <label for="pw">비밀번호를 입력해 줘</label>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+    <button class="btn main" type="submit" id="go">열기</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</div>
+<div id="app" hidden>
+<div class="band"><hr class="rule"></div>
+<header class="band">
+  <h1>Merry Christmas</h1>
+  <p class="sub">All the Day with You</p>
+  <div class="since" aria-live="off">
+    <p class="since-l" id="sinceL"></p>
+    <p class="since-d"><span id="cd">0</span>일째</p>
+    <p class="since-t"><span id="cdd">0</span>일 <span id="ch">00</span>시간 <span id="cm">00</span>분 <span id="cs">00</span>초</p>
+  </div>
+  <svg class="wave" viewBox="0 0 560 150" aria-hidden="true">
+    <path d="M40 75 C110 -5 170 -5 280 75 C390 155 450 155 520 75" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="40" cy="75" r="15" fill="var(--dot)"/><text x="40" y="81" text-anchor="middle" fill="#fff" font-size="16" font-weight="500" font-family="Noto Sans KR,sans-serif">Y</text>
+    <circle cx="520" cy="75" r="15" fill="var(--dot)"/><text x="520" y="81" text-anchor="middle" fill="#fff" font-size="16" font-weight="500" font-family="Noto Sans KR,sans-serif">K</text>
+    <circle cx="280" cy="75" r="15" fill="var(--dot)"/><path d="M280 83 C270 76 268 70 272 66 C275 63 279 64 280 67 C281 64 285 63 288 66 C292 70 290 76 280 83Z" fill="#fff"/>
+  </svg>
+  <p class="intro">처음 만난 날부터 오늘까지의 우리. 영상을 누르면 그날의 우리가, 사진과 날짜를 누르면 그날의 한마디가 나와.</p>
+</header>
+
+<section class="band" aria-labelledby="vh">
+  <h2 id="vh">영상 <small id="vc"></small></h2>
+  <div class="grid v" id="vg"></div>
+</section>
+
+<section class="band" aria-labelledby="ph">
+  <h2 id="ph">사진 <small id="pc"></small></h2>
+  <div class="grid" id="pg"></div>
+</section>
+
+<div id="months"></div>
+
+<footer class="band"><hr class="rule"><p id="foot"></p></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="크게 보기">
+  <div class="top"><span id="lbn"></span><button class="btn" id="lbx" type="button">닫기</button></div>
+  <div class="stage" id="lbs"></div>
+  <div><p class="cap" id="lbc"></p>
+  <div class="nav"><button class="btn" id="lbp" type="button" aria-label="이전">←</button><button class="btn" id="lbf" type="button" aria-label="다음">→</button></div></div>
+</div>
+
+</div>
+
+<script>
+{
+const SALT="2f3fed5ae303b88a599db45e67a909c4",ITER=310000;
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+let KEY=null;const cache=new Map();
+async function derive(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(SALT),iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function dec(path){const r=await fetch(path);if(!r.ok)throw new Error('load '+path);const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12));}
+function blobUrl(path,type){if(!cache.has(path))cache.set(path,dec(path).then(buf=>URL.createObjectURL(new Blob([buf],{type}))));return cache.get(path);}
+const lf=document.getElementById('lf'),pw=document.getElementById('pw'),msg=document.getElementById('msg'),go=document.getElementById('go');
+async function unlock(p,quiet){go.disabled=true;if(!quiet)msg.textContent='여는 중…';msg.style.color='var(--soft)';
+  try{KEY=await derive(p);const m=JSON.parse(new TextDecoder().decode(await dec('m.bin')));
+    try{sessionStorage.setItem('k',p)}catch(e){}
+    document.getElementById('lock').remove();document.getElementById('app').hidden=false;start(m);}
+  catch(e){KEY=null;go.disabled=false;if(!quiet){msg.style.color='';msg.textContent=e.name==='OperationError'?'비밀번호가 달라.':'불러오지 못했어. 다시 시도해 줘.';pw.select();}}}
+lf.addEventListener('submit',e=>{e.preventDefault();if(pw.value)unlock(pw.value,false);});
+let saved=null;try{saved=sessionStorage.getItem('k')}catch(e){}
+if(saved)unlock(saved,true);else pw.focus();
+
+function start(M){
+const START=Date.UTC(2026,9,11,15,0,0);
+const p2=n=>String(n).padStart(2,'0');
+document.getElementById('sinceL').textContent=M.since;document.getElementById('foot').textContent=M.footer;
+const tick=()=>{let t=Math.max(0,Math.floor((Date.now()-START)/1000));const d=Math.floor(t/86400);t%=86400;
+document.getElementById('cd').textContent=(d+1).toLocaleString('ko-KR');document.getElementById('cdd').textContent=d;
+document.getElementById('ch').textContent=p2(Math.floor(t/3600));document.getElementById('cm').textContent=p2(Math.floor(t%3600/60));document.getElementById('cs').textContent=p2(t%60);};
+tick();setInterval(tick,1000);
+const pad=p2;
+const videos=M.videos.map(v=>({...v,type:'v'})),photos=M.photos.map(p=>({...p,type:'p'})),days=M.days.map(d=>({...d,type:'d'}));
+const all=[...videos,...photos,...days];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tri='<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></span>';
+const tile=(it,i)=>'<button class="tile" type="button" data-i="'+i+'" aria-label="'+esc(it.label)+' 열기"><img data-e="'+esc(it.type==='v'?it.poster:it.thumb)+'" alt="">'+(it.type==='v'?tri:'')+'<span class="n">'+(it.type==='p'?pad(i-videos.length+1):'')+'</span></button>';
+const dtile=(it,i)=>'<button class="tile day" type="button" data-i="'+i+'" aria-label="'+esc(it.label)+' 열기"><img data-e="'+esc(it.thumb)+'" alt=""><span class="dt">'+esc(it.label)+'</span></button>';
+const vg=document.getElementById('vg'),pg=document.getElementById('pg');
+vg.innerHTML=videos.map((v,i)=>tile(v,i)).join('');
+pg.innerHTML=photos.map((p,i)=>tile(p,i+videos.length)).join('');
+const base=videos.length+photos.length;
+const months=[...new Set(days.map(d=>d.m))];
+document.getElementById('months').innerHTML=months.map(m=>{const list=days.map((d,i)=>[d,i]).filter(([d])=>d.m===m);return '<section class="band" aria-labelledby="m'+m+'"><h2 id="m'+m+'">우리의 '+m+'월 <small>'+list.length+'장</small></h2><div class="grid d">'+list.map(([d,i])=>dtile(d,i+base)).join('')+'</div></section>';}).join('');
+document.getElementById('vc').textContent=videos.length+'개';
+document.getElementById('pc').textContent=photos.length+'장';
+// decrypt thumbnails as they come near the screen, a few at a time
+const queue=[];let running=0;
+const pump=()=>{while(running<4&&queue.length){const im=queue.shift();running++;blobUrl(im.dataset.e,'image/jpeg').then(u=>{im.src=u}).catch(()=>{}).finally(()=>{running--;pump();});}};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);queue.push(e.target);}});pump();},{rootMargin:'600px 0px'});
+document.querySelectorAll('img[data-e]').forEach(im=>io.observe(im));
+const lb=document.getElementById('lb'),st=document.getElementById('lbs'),cp=document.getElementById('lbc'),nm=document.getElementById('lbn');
+let cur=-1,last=null,token=0;
+function show(i){
+  cur=(i+all.length)%all.length;const it=all[cur],my=++token;
+  st.textContent='';const sp=document.createElement('div');sp.className='spin';st.appendChild(sp);
+  st.classList.toggle('full',it.type==='d');
+  if(it.type==='d'){cp.textContent='';}else cp.textContent=it.cap;
+  nm.textContent=it.label+'  ·  '+(cur+1)+' / '+all.length;
+  const done=el=>{if(my!==token)return;st.textContent='';st.appendChild(el);if(it.type==='d'){const p=document.createElement('p');p.className='cap';p.textContent=it.cap;st.appendChild(p);}};
+  if(it.type==='v'){Promise.all([blobUrl(it.src,'video/mp4'),blobUrl(it.poster,'image/jpeg')]).then(([u,pu])=>{const v=document.createElement('video');v.src=u;v.poster=pu;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');done(v);if(my===token)v.play&&v.play().catch(()=>{});}).catch(()=>{if(my===token)st.textContent='불러오지 못했어.';});}
+  else blobUrl(it.src,'image/jpeg').then(u=>{const im=document.createElement('img');im.src=u;im.alt=it.label;done(im);}).catch(()=>{if(my===token)st.textContent='불러오지 못했어.';});
+}
+function open(i){last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(i);document.getElementById('lbx').focus();}
+function close(){token++;lb.hidden=true;st.textContent='';document.body.style.overflow='';last&&last.focus&&last.focus();}
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(+t.dataset.i);});
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=()=>show(cur-1);
+document.getElementById('lbf').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+let sx=null;
+st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+st.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(all[cur].type!=='v'&&Math.abs(dx)>50)show(cur+(dx<0?1:-1));},{passive:true});
+}
+}
+</script>
+</body>
+</html>
